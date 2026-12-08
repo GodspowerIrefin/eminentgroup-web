@@ -1656,3 +1656,23 @@ html body main.eo-home #steps .eo-step-card__icon { box-shadow: 0 0 0 4px #fffdf
   .eo-mnav:not([hidden]) .eo-mnav__panel { animation: eo-mnav-fade 200ms ease both; }
 }
 @keyframes eo-mnav-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- no section spills into the next (client, 8 Dec): one screen is a section's least height, never
+   its fixed height, so on a short laptop window, a tablet or a phone held sideways it grows with its
+   content. The one-row grid stretches the .wrap to the section, so photographs still fill the screen ---- */
+@media (min-width: 640px) {
+  html body main[id] > :is(.hero, .section--hero), html body main.eo-home[id] > section.section:not(.hero) {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr;
+  }
+  html body main[id] > :is(.hero, .section--hero) > .wrap, html body main.eo-home[id] > section.section:not(.hero) > .wrap { height: auto; min-height: 0; }
+  /* the step cards count toward their section's height */
+  html body main.eo-home[id] > #steps > .wrap > .eo-step-cards { flex: 1 0 auto; }
+}
+@media (min-width: 1024px) {
+  /* the roles photograph fills its column; its own shape no longer sets the section's height */
+  html body main.eo-home #roles .eo-services__photo { position: relative; }
+  html body main.eo-home #roles .eo-services__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+/* Resources on a phone: the photograph under the links keeps a set height, clear of the footer */
+@media (max-width: 639px) { html main #links .links__photo { height: 280px; } }
