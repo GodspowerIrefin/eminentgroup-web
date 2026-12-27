@@ -997,7 +997,6 @@ footer.closing .closing__cta .section-head > h2 { max-width: 11ch; text-wrap: ba
 /* the two-line call still fits the footer's one screen */
 .closing__cta h2 { font-size: max(36px, min(90px, calc(clamp(52px, 8.4vw, 128px) - 25px))); }
 @media (min-width: 1024px) { html footer.closing { --padt: 56px; } }
-html footer.closing > .wrap { gap: var(--s-5); }
 footer.closing .closing__cta.close--type { gap: var(--s-4); }
 footer.closing .eo-foot__base { margin-top: var(--s-4); padding-top: var(--s-4); }
 footer.closing .eo-foot__col ul { gap: 5px; }
@@ -1676,3 +1675,51 @@ html body main.eo-home #steps .eo-step-card__icon { box-shadow: 0 0 0 4px #fffdf
 }
 /* Resources on a phone: the photograph under the links keeps a set height, clear of the footer */
 @media (max-width: 639px) { html main #links .links__photo { height: 280px; } }
+
+/* ============================================================================================
+   PREMIUM PASS (26 Dec): one rhythm, one type step, one link look, every section its own screen
+   ============================================================================================ */
+
+/* the credential split reads from the top, like every other split on the page; the statement sits
+   a size below the page's headlines, so no two sections' headings share a screen */
+.eo-promise__text { justify-content: flex-start; }
+@media (min-width: 1024px) { html main.eo-home .eo-promise .mo-wh__text { font-size: clamp(32px, 2.2vw + 12px, 50px); max-width: 22ch; } }
+/* the licence line anchors the foot of the statement's column */
+.eo-promise__licence { margin: auto 0 0; padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / 0.28); font: 500 15px/1.4 var(--font-text); letter-spacing: 0.01em; color: rgb(255 255 255 / 0.78); max-width: 32ch; }
+@media (max-width: 1023px) { .eo-promise__licence { margin-top: var(--s-6); } }
+/* the highlighted words are marked by colour alone: no underline under the statement */
+.eo-promise .mo-wh__text strong, .eo-promise .mo-wh strong { text-decoration: none; font-weight: inherit; }
+
+/* one step between the levels: the section heading, then the card title a clear size below it */
+html main.eo-home .eo-step-card.card > .eo-step-card__title { font-size: clamp(22px, 0.7vw + 14px, 28px); }
+/* running text never under 16px */
+html main.eo-home .eo-step-card.card > .eo-step-card__body,
+html main.eo-home .eo-list > li > p,
+html main .eo-list > li > p { font-size: 16px; line-height: 1.5; }
+
+/* text links in one look everywhere: no line at rest, the line drawn on hover */
+html main .link.eo-more { font-weight: 600; text-decoration: none; }
+html main .link.eo-more:hover, html main .link.eo-more:focus-visible { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+/* the facility photograph fills its frame: no inset panel around it */
+html body main.eo-home .eo-panel { background: none; padding: 0; }
+
+/* the close fits its one screen and starts clear of the fixed header: the headline is never cut */
+@media (min-width: 640px) {
+  html footer.closing { --padt: 132px; --padb: 72px; }
+  /* the shortcut list stays one column; its rows and the legal line sit tighter */
+  html body footer.closing .eo-foot__quick { row-gap: 6px; margin-top: 2px; padding-top: 18px !important; }
+  html body footer.closing .eo-foot__col ul { row-gap: 6px; }
+  html body footer.closing > .wrap { row-gap: 24px !important; }
+  html body footer.closing .eo-foot__base { margin-top: 40px; padding-top: 20px; }
+  html body footer.closing .eo-foot__legal { grid-auto-flow: column; justify-content: end; column-gap: var(--s-4); }
+}
+html footer.closing .closing__cta .section-head > h2 { font-size: min(64px, 6.8vw); line-height: 0.9; }
+html footer.closing .closing__links { gap: var(--s-4); }
+html footer.closing .eo-foot__legal { padding-top: 10px; padding-bottom: 0; }
+
+/* a phone keeps the compact layout the client asked for (26 Nov: no hero photograph, each section
+   only as tall as its words); only the footer's quick links move back onto the page margin */
+@media (max-width: 639px) {
+  footer.closing .eo-foot__quick { grid-template-columns: minmax(0, 1fr); }
+}

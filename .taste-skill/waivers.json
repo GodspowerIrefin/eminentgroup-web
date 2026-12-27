@@ -23,5 +23,25 @@
     "check": "card-visual",
     "target": "section#roles > div.wrap.grid > div.span-7.eo-split__side > ul.eo-role-cards",
     "reason": "the client asked to remove the hexagon icons and the role codes from the role cards; each card is the role name and its one line, beside the section photograph"
+  },
+  {
+    "check": "hero-fill",
+    "target": "section#settings",
+    "reason": "the client's phone layout (26 Nov): no hero photograph on a phone, each section only as tall as its words, and no photographs beside the open jobs, so the sections are shorter than the screen there"
+  },
+  {
+    "check": "section-tile",
+    "target": "main#top > section.hero.eo-dark",
+    "reason": "the client's phone layout (26 Nov): no hero photograph on a phone, each section only as tall as its words, and no photographs beside the open jobs, so the sections are shorter than the screen there"
+  },
+  {
+    "check": "section-tile",
+    "target": "section#openings",
+    "reason": "the client's phone layout (26 Nov): no hero photograph on a phone, each section only as tall as its words, and no photographs beside the open jobs, so the sections are shorter than the screen there"
+  },
+  {
+    "check": "text-only",
+    "target": "section#openings",
+    "reason": "the client's phone layout (26 Nov): no hero photograph on a phone, each section only as tall as its words, and no photographs beside the open jobs, so the sections are shorter than the screen there; the two photographs beside the open jobs show from 640px up"
   }
 ]

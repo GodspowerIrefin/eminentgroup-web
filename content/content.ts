@@ -175,9 +175,9 @@ export const photos = {
   // supplied by the client (27 Nov): the home page's hero, on desktop and phone
   careTeam: {
     src: "/assets/img/photo-care-team.webp",
-    srcSet: "/assets/img/photo-care-team-500.webp 500w, /assets/img/photo-care-team.webp 740w",
-    width: 740,
-    height: 493,
+    srcSet: "/assets/img/photo-care-team-500.webp 500w, /assets/img/photo-care-team-960.webp 960w, /assets/img/photo-care-team.webp 1480w",
+    width: 1480,
+    height: 986,
     alt: ALT.careTeam,
   },
   // supplied by the client (26 Nov): the first photograph of the home page's facility slideshow
