@@ -26,6 +26,9 @@ export default function Header({
   return (
     <>
     <header className="nav nav--eo">
+      <a className="skip-link" href="#top">
+        {ui.skipLink}
+      </a>
       <div className="nav__top">
         <div className="wrap nav__top-bar">
           <p className="nav__licensed">{nav.top.licensed}</p>
@@ -44,9 +47,6 @@ export default function Header({
         </div>
       </div>
       <div className="wrap nav__bar">
-        <a className="skip-link" href="#top">
-          {ui.skipLink}
-        </a>
         <div className="nav__brand">
           <a className="nav__logo" href="/" aria-label={ui.logoHomeLabel}>
             <img className="logo-mark" src="/images/eo-mark-120.png" alt="" width={120} height={85} />

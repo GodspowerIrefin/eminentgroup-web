@@ -1,9 +1,9 @@
 {
  "start": "2026-11-26T12:51:36.699Z",
- "round": 1,
+ "round": 2,
  "idle": 0,
  "errors": 0,
- "status": "fail",
+ "status": "done",
  "history": [
   {
    "at": "2026-11-26T12:53:57.422Z",
@@ -13,6 +13,22 @@
    "round": 1,
    "reused": false,
    "stopHookActive": false
+  },
+  {
+   "at": "2026-12-27T02:21:45.590Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-27T02:27:30.072Z",
+   "mode": "done",
+   "status": "done",
+   "reason": "keep the phone layout the client agreed on 26 Nov (no hero photograph, each section only as tall as its words, no photographs beside the open jobs); the desktop",
+   "round": 2
   }
  ],
  "max": 3,
@@ -28,11 +44,11 @@
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "3da10732e3ec4b29:d75b484e",
+ "roundKey": "fe974d67b1a44699:6d4f9e61",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "3da10732e3ec4b29",
+ "fp": "fe974d67b1a44699",
  "page": "out/index.html",
  "found": {
   "fails": [
@@ -54,43 +70,9 @@
     ]
    },
    {
-    "check": "button-styles",
-    "where": "(one screen)",
-    "msg": "3 button styles on one screen: square, fill #2338d1 (\"Request staff\"); square, fill #101225 (\"Portal\"); square, outline #f4f1ea (\"Apply for work\"); the odd one out: \"Apply for work\"",
-    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "button-styles"
-    ],
-    "wheres": [
-     "(one screen)"
-    ]
-   },
-   {
-    "check": "button-styles",
-    "where": "(the page)",
-    "msg": "3 button styles on the page: square, fill #101225 x1 (\"Portal\"); square, fill #2338d1 x2 (\"Request staff\"); square, outline #f4f1ea x1 (\"Apply for work\")",
-    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "button-styles"
-    ],
-    "wheres": [
-     "(the page)"
-    ]
-   },
-   {
     "check": "copy-headings",
     "where": "h2#roles-h \"The roles we place\"",
-    "msg": "\"The roles we place\" names no product, part, place or section (4 headings like it; at most one brand line per page) (and 3 more like it: \"From request to first sh\", \"Registered Nurse (RN)\", \"Licensed Practical Nurse\")",
+    "msg": "\"The roles we place\" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: \"From request to first sh\", \"Explore Opportunities\", \"Registered Nurse (RN)\", \"Licensed Practical Nurse\")",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
@@ -101,6 +83,38 @@
     ],
     "wheres": [
      "h2#roles-h \"The roles we place\""
+    ]
+   },
+   {
+    "check": "street-number",
+    "where": "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(1) \"8310 Liberty Rd\"",
+    "msg": "a street with its house number: \"8310 Liberty Rd\"; a real door, which the brief does not give",
+    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "street-number"
+    ],
+    "wheres": [
+     "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(1) \"8310 Liberty Rd\""
+    ]
+   },
+   {
+    "check": "postcode",
+    "where": "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(2) \"MD 21244\"",
+    "msg": "a US state and ZIP code: \"MD 21244\"; with the street it points at one building, which the brief does not give",
+    "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "postcode"
+    ],
+    "wheres": [
+     "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(2) \"MD 21244\""
     ]
    },
    {
@@ -122,7 +136,7 @@
    {
     "check": "phone-number",
     "where": "div.wrap.nav__top-bar > ul.nav__quick > li:nth-of-type(5) > a.nav__phone \"tel:+14109299388\"",
-    "msg": "a tel: link calls a number in a real dialable format: \"tel:+14109299388\"; a visitor can dial it and reach a stranger (and 1 more like it: div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li:nth-of-type(2) > a.eo-foot__phone)",
+    "msg": "a tel: link calls a number in a real dialable format: \"tel:+14109299388\"; a visitor can dial it and reach a stranger (and 2 more like it: div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li:nth-of-type(2) > a.eo-foot__phone, div#eo-mnav > div.eo-mnav__panel > div.eo-mnav__actions > a.eo-mnav__btn.eo-mnav__btn--line)",
     "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
     "widths": [
      1440
@@ -150,6 +164,216 @@
     "wheres": [
      "h1#hero-h \"Healthcare staffing in Maryland\""
     ]
+   },
+   {
+    "check": "hero-fill",
+    "where": "section#settings \"Facilities we staff in Maryland\"",
+    "msg": "the next section shows on the first screen: it starts at 602px on a 844px screen (the hero ends at 602px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "section#settings \"Facilities we staff in Maryland\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#openings \"Explore Opportunities\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#openings \"Explore Opportunities\""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "main#top > section.hero.eo-dark \"Healthcare staffing in Maryland\"",
+    "msg": "the first section is 602px tall (0.71 screens at 390x844), shorter than the screen: the first screen shows 526px of it and 242px of the next section, its heading \"Facilities we staff in Marylan\" on screen",
+    "fix": "make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "main#top > section.hero.eo-dark \"Healthcare staffing in Maryland\""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#openings \"Explore Opportunities\"",
+    "msg": "the section is 686px tall (0.81 screens at 390x844), shorter than the screen: its tile (the screen from its top) shows 609px of it and 159px of the next section, its heading \"Request staff for your facilit\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#openings \"Explore Opportunities\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\"",
+    "msg": "602px tall; one screen under the nav is 844px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\"",
+    "msg": "framed, 70px of #settings section.section.tone-paper \"Facilities we staff in MarylandF\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#settings section.section.tone-paper \"Facilities we staff in MarylandF\"",
+    "msg": "framed, 54px of #checks section.section.tone-cobalt \"Credential checksBefore anyone w\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#settings section.section.tone-paper \"Facilities we staff in MarylandF\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "#checks section.section.tone-cobalt \"Credential checksBefore anyone w\"",
+    "msg": "780px tall; one screen under the nav is 844px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "#checks section.section.tone-cobalt \"Credential checksBefore anyone w\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#steps section.section.tone-night \"From request to first shiftSend \"",
+    "msg": "framed, 170px of #openings section.section.tone-paper \"Explore OpportunitiesRegistered \" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#steps section.section.tone-night \"From request to first shiftSend \""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \"",
+    "msg": "686px tall; one screen under the nav is 844px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \"",
+    "msg": "framed, 158px of the footer shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\"",
+    "msg": "ends at y 602, above the fold (844)",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "#settings section.section.tone-paper \"Facilities we staff in MarylandF\"",
+    "msg": "shows on the first screen from y 666",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "#settings section.section.tone-paper \"Facilities we staff in MarylandF\""
+    ]
    }
   ],
   "warns": [
@@ -170,8 +394,7 @@
     "msg": "starts \"transform\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
@@ -186,54 +409,13 @@
     "from": "consistency"
    },
    {
-    "check": "copy-buttons",
-    "where": "header.nav.nav--eo > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Portal\"",
-    "msg": "\"Portal\" does not start with a verb (book, buy, try, start, get, see...)",
-    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "heading-scale",
-    "where": "div.wrap > ul.eo-step-cards.fill > li.card.eo-step-card:nth-of-type(1) > h3.eo-step-card__title \"Send the role and shift\"",
-    "msg": "the h3s (30.4px) are only 1.29x smaller than the h2s (39.1px): one level a clear step (1.3x or more) below the other",
-    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "body-size",
-    "where": "div.wrap > ul.eo-step-cards.fill > li.card.eo-step-card:nth-of-type(1) > p.eo-step-card__body \"The role, the number of staff, the shift\"",
-    "msg": "3 of 5 paragraphs of running text are set under 16px (15px)",
-    "fix": "set running text at 16px or more",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#openings / footer#contact",
-    "msg": "109px between these sections, -39% against the median 179px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "section-gaps",
     "where": "main#top > section.hero.eo-dark / section#settings",
     "msg": "uneven space at the edge of a band: 111px outside its edge, 64px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
@@ -243,8 +425,7 @@
     "msg": "uneven space at the edge of a band: 72px outside its edge, 111px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
@@ -260,8 +441,8 @@
    },
    {
     "check": "link-styles",
-    "where": "section#openings > div.wrap.grid > div.span-7.eo-split__side > a.link.eo-more \"See open shifts\"",
-    "msg": "text links in 3 looks: no line, bold (7, like \"Apply\"); underline, bold (1, like \"See open shifts\"); no line, regular (19, like \"Registered Nurses\")",
+    "where": "section#openings > div.wrap.grid > div.span-7.eo-split__side > a.link.eo-more \"See Open Roles\"",
+    "msg": "text links in 3 looks: no line, bold (7, like \"Apply\"); underline, bold (1, like \"See Open Roles\"); no line, regular (19, like \"Registered Nurses\")",
     "fix": "give text links one look wherever they sit: one underline, one weight",
     "widths": [
      1440,
@@ -280,32 +461,12 @@
     "from": "consistency"
    },
    {
-    "check": "skip-link",
-    "where": "div.wrap.nav__top-bar > ul.nav__quick > li:nth-of-type(1) > a \"Open Positions\"",
-    "msg": "the first Tab stop is \"Open Positions\", not a skip link: a keyboard user tabs through the whole nav on every visit",
-    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "action-repeat",
-    "where": "div.wrap.nav__top-bar > ul.nav__quick > li:nth-of-type(2) > a \"request staff\"",
+    "where": "header.nav.nav--eo > div.wrap.nav__bar:nth-of-type(2) > div.nav__actions:nth-of-type(2) > a.btn.btn--primary \"request staff\"",
     "msg": "\"request staff\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
     "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
      1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "cta",
-    "where": "section#roles \"The roles we place\"",
-    "msg": "a section over 1.5 screens long with no link or button in it",
-    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
-    "widths": [
-     390
     ],
     "from": "consistency"
    },
@@ -320,10 +481,10 @@
     "from": "consistency"
    },
    {
-    "check": "off-grid",
-    "where": "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li:nth-of-type(2) > a.eo-foot__phone \"410-929-9388\"",
-    "msg": "two common left edges of one section 3px apart: 198px (4 elements, like this one) and 201px (8)",
-    "fix": "move it onto the page margin, or the column edge its section uses",
+    "check": "busy-ground",
+    "where": "h1#hero-h > span.eo-hero__line:nth-of-type(1) > span \"Healthcare\"",
+    "msg": "text over a detailed part of a picture (its ground changes by 1.7 L* from one pixel to the next under the words) (and 1 more like it: \"staffing in\")",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
     "widths": [
      390
     ],
@@ -331,8 +492,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#steps / section#openings",
-    "msg": "130px between these sections, -33% against the median 195px of gaps at a change of ground",
+    "where": "section#openings / footer#contact",
+    "msg": "152px between these sections, +36% against the median 112px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -341,8 +502,8 @@
    },
    {
     "check": "photo-set",
-    "where": "section#roles > div.wrap.grid > figure.develop.eo-cut > img \"photo-f198191936-960.jpg\"",
-    "msg": "7 photographs in more than one look: saturation from 0.15 to 0.53; warm and cool photographs mixed (b* -11 to +17); the odd one out is photo-f198191936-960.jpg",
+    "where": "ul.eo-step-cards.fill > li.card.eo-step-card:nth-of-type(3) > div.eo-step-card__media > img \"staffing-400.jpg\"",
+    "msg": "5 photographs in more than one look: warm and cool photographs mixed (b* -11 to +17); the odd one out is staffing-400.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -350,19 +511,9 @@
     "from": "consistency"
    },
    {
-    "check": "grounds",
-    "where": "section#checks \"CREDENTIAL CHECKS Before anyone works a \"",
-    "msg": "4 flat grounds across the page (#0b1030 section x3, #f4f1ea section x3, #2338d1 section, #fffdf8 band x3): three at most (the base, a surface, an inverse)",
-    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "fold-cut",
-    "where": "div.eo-dark__text > div.eo-hero__foot.eo-dark__foot > div.btn-row > a.btn.btn--secondary \"Apply for work\"",
-    "msg": "the hero's button \"Apply for work\" is cut by the bottom of the first screen (9px of its 44px below the fold)",
+    "where": "h2#settings-h \"Facilities we staff in Maryland\"",
+    "msg": "a 36px line is sliced by the bottom of the first screen (31px of it below the fold)",
     "fix": "size the hero so the heading ends above the fold, or starts below it",
     "widths": [
      320
@@ -372,47 +523,17 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 131,
-   "layout": 8
+   "consistency": 106,
+   "layout": 3
   }
  },
  "open": [
   {
-   "check": "button-styles",
-   "where": "(one screen)",
-   "msg": "3 button styles on one screen: square, fill #2338d1 (\"Request staff\"); square, fill #101225 (\"Portal\"); square, outline #f4f1ea (\"Apply for work\"); the odd one out: \"Apply for work\"",
-   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "button-styles"
-   ],
-   "wheres": [
-    "(one screen)"
-   ]
+   "check": "waivers",
+   "where": ".taste-skill/waivers.json",
+   "msg": "too many waivers: fix instead (9, 5 at most)",
+   "fix": "fix the findings and keep 5 waivers at most"
   },
-  {
-   "check": "button-styles",
-   "where": "(the page)",
-   "msg": "3 button styles on the page: square, fill #101225 x1 (\"Portal\"); square, fill #2338d1 x2 (\"Request staff\"); square, outline #f4f1ea x1 (\"Apply for work\")",
-   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "button-styles"
-   ],
-   "wheres": [
-    "(the page)"
-   ]
-  }
- ],
- "waived": [
   {
    "check": "card-visual",
    "where": "section#roles > div.wrap.grid > div.span-7.eo-split__side > ul.eo-role-cards \"Registered Nurses Assessment, treatment \"",
@@ -428,13 +549,12 @@
    ],
    "wheres": [
     "section#roles > div.wrap.grid > div.span-7.eo-split__side > ul.eo-role-cards \"Registered Nurses Assessment, treatment \""
-   ],
-   "reason": "the client asked to remove the hexagon icons and the role codes from the role cards; each card is the role name and its one line, beside the section photograph"
+   ]
   },
   {
    "check": "copy-headings",
    "where": "h2#roles-h \"The roles we place\"",
-   "msg": "\"The roles we place\" names no product, part, place or section (4 headings like it; at most one brand line per page) (and 3 more like it: \"From request to first sh\", \"Registered Nurse (RN)\", \"Licensed Practical Nurse\")",
+   "msg": "\"The roles we place\" names no product, part, place or section (5 headings like it; at most one brand line per page) (and 4 more like it: \"From request to first sh\", \"Explore Opportunities\", \"Registered Nurse (RN)\", \"Licensed Practical Nurse\")",
    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
    "widths": [
     1440
@@ -445,8 +565,39 @@
    ],
    "wheres": [
     "h2#roles-h \"The roles we place\""
+   ]
+  },
+  {
+   "check": "street-number",
+   "where": "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(1) \"8310 Liberty Rd\"",
+   "msg": "a street with its house number: \"8310 Liberty Rd\"; a real door, which the brief does not give",
+   "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+   "widths": [
+    1440
    ],
-   "reason": "the client's own wording: \"The roles we place\" is the heading the client asked for (changed from \"The 8 roles we place\"), and the three step titles are locked copy (content-lock.md: do not change any text); together they name the agency's roles and the steps of a staffing request"
+   "from": "consistency",
+   "ids": [
+    "street-number"
+   ],
+   "wheres": [
+    "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(1) \"8310 Liberty Rd\""
+   ]
+  },
+  {
+   "check": "postcode",
+   "where": "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(2) \"MD 21244\"",
+   "msg": "a US state and ZIP code: \"MD 21244\"; with the street it points at one building, which the brief does not give",
+   "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "postcode"
+   ],
+   "wheres": [
+    "div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li.eo-foot__address > span:nth-of-type(2) \"MD 21244\""
+   ]
   },
   {
    "check": "phone-number",
@@ -462,13 +613,12 @@
    ],
    "wheres": [
     "header.nav.nav--eo > div.nav__top > div.wrap.nav__top-bar > ul.nav__quick \"410-929-9388\""
-   ],
-   "reason": "the client's own published office line (410-929-9388), shown where the agency's original site shows it: the header's top bar, the close line the client asked for (\"Call 410-929-9388 or start online.\") and the footer's Get in touch column"
+   ]
   },
   {
    "check": "phone-number",
    "where": "div.wrap.nav__top-bar > ul.nav__quick > li:nth-of-type(5) > a.nav__phone \"tel:+14109299388\"",
-   "msg": "a tel: link calls a number in a real dialable format: \"tel:+14109299388\"; a visitor can dial it and reach a stranger (and 1 more like it: div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li:nth-of-type(2) > a.eo-foot__phone)",
+   "msg": "a tel: link calls a number in a real dialable format: \"tel:+14109299388\"; a visitor can dial it and reach a stranger (and 2 more like it: div.eo-foot__col.eo-foot__touch > ul:nth-of-type(1) > li:nth-of-type(2) > a.eo-foot__phone, div#eo-mnav > div.eo-mnav__panel > div.eo-mnav__actions > a.eo-mnav__btn.eo-mnav__btn--line)",
    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
    "widths": [
     1440
@@ -479,8 +629,7 @@
    ],
    "wheres": [
     "div.wrap.nav__top-bar > ul.nav__quick > li:nth-of-type(5) > a.nav__phone \"tel:+14109299388\""
-   ],
-   "reason": "the tel: links of the client's own published office line (410-929-9388), in the header's top bar and the footer as on the agency's original site, not an invented number"
+   ]
   },
   {
    "check": "run-on",
@@ -496,10 +645,221 @@
    ],
    "wheres": [
     "h1#hero-h \"Healthcare staffing in Maryland\""
+   ]
+  },
+  {
+   "check": "hero-fill",
+   "where": "section#settings \"Facilities we staff in Maryland\"",
+   "msg": "the next section shows on the first screen: it starts at 602px on a 844px screen (the hero ends at 602px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    390
    ],
-   "reason": "one headline, not two sentences: the third line (Maryland) is set in the brand cobalt as its one highlighted word, not a grey second sentence; the words are locked by content-lock.md"
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "section#settings \"Facilities we staff in Maryland\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#openings \"Explore Opportunities\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#openings \"Explore Opportunities\""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "main#top > section.hero.eo-dark \"Healthcare staffing in Maryland\"",
+   "msg": "the first section is 602px tall (0.71 screens at 390x844), shorter than the screen: the first screen shows 526px of it and 242px of the next section, its heading \"Facilities we staff in Marylan\" on screen",
+   "fix": "make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "main#top > section.hero.eo-dark \"Healthcare staffing in Maryland\""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#openings \"Explore Opportunities\"",
+   "msg": "the section is 686px tall (0.81 screens at 390x844), shorter than the screen: its tile (the screen from its top) shows 609px of it and 159px of the next section, its heading \"Request staff for your facilit\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#openings \"Explore Opportunities\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\"",
+   "msg": "602px tall; one screen under the nav is 844px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\"",
+   "msg": "framed, 70px of #settings section.section.tone-paper \"Facilities we staff in MarylandF\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#settings section.section.tone-paper \"Facilities we staff in MarylandF\"",
+   "msg": "framed, 54px of #checks section.section.tone-cobalt \"Credential checksBefore anyone w\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#settings section.section.tone-paper \"Facilities we staff in MarylandF\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "#checks section.section.tone-cobalt \"Credential checksBefore anyone w\"",
+   "msg": "780px tall; one screen under the nav is 844px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "#checks section.section.tone-cobalt \"Credential checksBefore anyone w\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#steps section.section.tone-night \"From request to first shiftSend \"",
+   "msg": "framed, 170px of #openings section.section.tone-paper \"Explore OpportunitiesRegistered \" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#steps section.section.tone-night \"From request to first shiftSend \""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \"",
+   "msg": "686px tall; one screen under the nav is 844px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \"",
+   "msg": "framed, 158px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#openings section.section.tone-paper \"Explore OpportunitiesRegistered \""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\"",
+   "msg": "ends at y 602, above the fold (844)",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.hero.eo-dark section.hero.eo-dark \"Healthcare staffing in MarylandW\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "#settings section.section.tone-paper \"Facilities we staff in MarylandF\"",
+   "msg": "shows on the first screen from y 666",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "#settings section.section.tone-paper \"Facilities we staff in MarylandF\""
+   ]
   }
  ],
- "warnCount": 21,
- "at": "2026-11-26T12:53:57.425Z"
+ "waived": [],
+ "warnCount": 14,
+ "at": "2026-12-27T02:27:30.073Z",
+ "doneReason": "keep the phone layout the client agreed on 26 Nov (no hero photograph, each section only as tall as its words, no photographs beside the open jobs); the desktop premium pass ships"
 }
