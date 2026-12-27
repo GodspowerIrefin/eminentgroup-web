@@ -3,7 +3,7 @@ import Closing from "@/components/Closing";
 import Header from "@/components/Header";
 import { HeroDark } from "@/components/Heroes";
 import { RoleCards, Tickets } from "@/components/Blocks";
-import { actions, footer, pages, photos, pic } from "@/content/content";
+import { actions, footer, nav, pages, photos, pic } from "@/content/content";
 
 // Home, in "The Shift Record" (DESIGN.md), laid out on the client's reference structure: a dark
 // hero with the photograph bled to the edge and a round badge; the facility list beside a light
@@ -116,6 +116,7 @@ export default function Home() {
                 <strong>{c.checks.strong}</strong>
                 {c.checks.after}
               </p>
+              <p className="eo-promise__licence">{nav.top.licensed}</p>
             </div>
             <div className="frame frame--photo eo-cut span-5 start-8 eo-split__tall">
               <img className="frame__img" src={checkImg.src} srcSet={checkImg.srcSet} sizes="(max-width: 1023px) 100vw, 40vw" width={checkImg.width} height={checkImg.height} alt={checkImg.alt} loading="lazy" decoding="async" data-source="stand-in" data-subject={checkImg.subject} />
