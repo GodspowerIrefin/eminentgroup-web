@@ -1533,7 +1533,7 @@ footer.closing .eo-foot__base { margin-top: 64px; }
   html body main.eo-home .eo-dark.hero {
     background-color: var(--eo-night);
     background-image: linear-gradient(180deg, rgb(10 12 36 / 0.66) 0%, rgb(10 12 36 / 0.58) 45%, rgb(10 12 36 / 0.84) 100%), var(--hero-bg);
-    background-size: cover; background-position: 46% 30%; background-repeat: no-repeat;
+    background-size: cover; background-position: 62% 30%; background-repeat: no-repeat;
   }
   html body main.eo-home .eo-dark__media { display: none !important; }
 }
@@ -1676,3 +1676,18 @@ html body main.eo-home #steps .eo-step-card__icon { box-shadow: 0 0 0 4px #fffdf
 }
 /* Resources on a phone: the photograph under the links keeps a set height, clear of the footer */
 @media (max-width: 639px) { html main #links .links__photo { height: 280px; } }
+
+/* ---- the home hero photograph full width behind the headline on every screen (client, 28 Dec):
+   the navy darkens the left, where the words sit, and lets the team show on the right ---- */
+@media (min-width: 640px) {
+  html body main.eo-home .eo-dark.hero {
+    background-color: var(--eo-night);
+    background-image: linear-gradient(90deg, rgb(10 12 36 / 0.92) 0%, rgb(10 12 36 / 0.78) 38%, rgb(10 12 36 / 0.25) 70%, rgb(10 12 36 / 0.12) 100%), var(--hero-bg);
+    background-size: cover; background-position: 70% 30%; background-repeat: no-repeat;
+  }
+  html body main.eo-home .eo-dark__media { display: none !important; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  html body main.eo-home .eo-dark { --photo: 0px; }
+  html body main.eo-home .eo-dark.hero { background-image: linear-gradient(180deg, rgb(10 12 36 / 0.7) 0%, rgb(10 12 36 / 0.6) 50%, rgb(10 12 36 / 0.86) 100%), var(--hero-bg); background-position: 60% 30%; }
+}

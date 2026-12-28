@@ -137,6 +137,7 @@ const ALT = {
   credentialing: "A hand holding a pen over printed forms on a wooden desk",
   hospitals: "Two nurses in teal scrubs reading a chart in a hospital corridor",
   hospitalWard: "A nurse in a protective gown and mask reaching for a monitor beside a patient's bed in a hospital room",
+  heroTeam: "Four smiling healthcare workers, three in scrubs and one in a white coat, standing together in a hospital walkway",
   careTeam: "Two nurses in blue scrubs standing in front of three doctors in white coats in a hospital corridor",
   hospitalDoctor: "A doctor holding a tablet talks with a woman resting in a hospital bed",
   nursingHomes: "A care worker pouring a hot drink for a woman resting in bed in a nursing home room",
@@ -173,6 +174,14 @@ export const photos = {
     alt: ALT.hospitalWard,
   },
   // supplied by the client (27 Nov): the home page's hero, on desktop and phone
+  // supplied by the client (28 Dec): the home page's hero, full width behind the headline
+  heroTeam: {
+    src: "/assets/img/photo-hero-team.webp",
+    srcSet: "/assets/img/photo-hero-team-640.webp 640w, /assets/img/photo-hero-team-1200.webp 1200w, /assets/img/photo-hero-team.webp 1672w",
+    width: 1672,
+    height: 941,
+    alt: ALT.heroTeam,
+  },
   careTeam: {
     src: "/assets/img/photo-care-team.webp",
     srcSet: "/assets/img/photo-care-team-500.webp 500w, /assets/img/photo-care-team-960.webp 960w, /assets/img/photo-care-team.webp 1600w",
@@ -457,7 +466,7 @@ export const pages = {
     hero: {
       title: "Healthcare staffing in Maryland",
       lead: "We recruit, credential and place nurses and care staff with Maryland facilities.",
-      image: { photo: "careTeam", subject: "nurses and doctors" } as PhotoRef,
+      image: { photo: "heroTeam", subject: "healthcare team" } as PhotoRef,
     },
     roles: {
       title: "The roles we place",
